@@ -1,0 +1,19 @@
+{
+    "common": {
+      "save": "خوندي کړئ",
+      "cancel": "لغوه کړئ",
+      "delete": "ړنګ کړئ",
+      "search": "لټون",
+      "language": "ژبه"
+    },
+    "nav": {
+      "dashboard": "ډشبورډ",
+      "customers": "پیرودونکي",
+
+      "settings": "تنظیمات"
+    },
+    "dashboard": {
+      "welcome": "ښه راغلاست، {{name}}"
+      
+    }
+  }

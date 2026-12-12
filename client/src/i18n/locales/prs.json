@@ -1,0 +1,19 @@
+{
+    "common": {
+      "save": "ذخیره",
+      "cancel": "لغو",
+      "delete": "حذف",
+      "search": "جستجو",
+      "language": "زبان"
+    },
+    "nav": {
+      "dashboard": "داشبورد",
+      "customers": "مشتریان",
+
+      "settings": "تنظیمات"
+    },
+    "dashboard": {
+      "welcome": "خوش آمدید، {{name}}"
+      
+    }
+  }

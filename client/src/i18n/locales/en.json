@@ -1,0 +1,18 @@
+{
+    "common": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "search": "Search",
+      "language": "Language"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "customers": "Customers",
+      "settings": "Settings"
+    },
+    "dashboard": {
+      "welcome": "Welcome back, {{name}}"
+     
+    }
+  }
