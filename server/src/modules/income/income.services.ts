@@ -24,3 +24,17 @@ export const createIncome = async (incomeData: Income) => {
     throw error;
   }
 };
+
+export const deleteIncome = async (incomeId: string) => {
+  const income = await Income.findOneAndDelete({
+    _id: incomeId,
+  });
+
+  if (!income) {
+    throw new Error("Income not found.");
+  }
+
+  return income;
+};
+
+export default deleteIncome;

@@ -1,7 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
-import { createIncome } from "./income.services.js";
+import deleteIncome, { createIncome } from "./income.services.js";
+import { isValidObjectId } from "mongoose";
 
-export const addIncome = async (
+export const addIncomeController = async (
   req: Request,
   res: Response,
   next: NextFunction,
@@ -9,13 +10,34 @@ export const addIncome = async (
   try {
     const income = await createIncome(req.body);
     income.toObject();
+    return res.status(201).json({
+      message: "Income added successfully.",
+      success: true,
+      data: { income },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deletedIncomeController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  const id = req.params.id;
+  if (!isValidObjectId(id))
     return res
-      .status(201)
-      .json({
-        message: "Income added successfully.",
-        success: true,
-        data: { income },
-      });
+      .status(400)
+      .json({ message: "Invalid income id.", success: false });
+
+  try {
+    const income = await deleteIncome(id.toString());
+    return res.status(200).json({
+      message: "Income deleted successfully.",
+      success: true,
+      data: { income },
+    });
   } catch (error) {
     next(error);
   }
