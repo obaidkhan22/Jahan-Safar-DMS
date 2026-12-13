@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { body, validationResult } from "express-validator";
+import { body, validationResult, query } from "express-validator";
 
 export const incomeValidator = [
   body("source")
@@ -59,6 +59,55 @@ export const incomeValidator = [
         success: false,
         errors: errors.array(),
       });
+
+    next();
+  },
+];
+
+export const getIncomesValidator = [
+  query("page")
+    .optional()
+    .isInt({ min: 1 })
+    .withMessage("Page must be a positive integer.")
+    .toInt(),
+
+  query("limit")
+    .optional()
+    .isInt({ min: 1, max: 100 })
+    .withMessage("Limit must be between 1 and 100.")
+    .toInt(),
+
+  query("search").optional().isString().trim(),
+
+  query("category")
+    .optional()
+    .isIn(["visa", "ticket", "exchange", "other"])
+    .withMessage("Invalid income category."),
+
+  query("currency")
+    .optional()
+    .isIn(["AFN", "USD"])
+    .withMessage("Invalid currency."),
+
+  query("sortBy")
+    .optional()
+    .isIn(["createdAt", "date", "amount"])
+    .withMessage("Invalid sorting field."),
+
+  query("order")
+    .optional()
+    .isIn(["asc", "desc"])
+    .withMessage("Invalid sorting order."),
+  (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty())
+      return res
+        .status(400)
+        .json({
+          message: "Invalid query data.",
+          success: false,
+          errors: errors.array(),
+        });
 
     next();
   },
