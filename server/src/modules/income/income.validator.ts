@@ -46,8 +46,10 @@ export const incomeValidator = [
     .exists()
     .withMessage("Date is required.")
     .bail()
-    .isDate()
-    .withMessage("Date must be valid."),
+    .isISO8601({ strict: true })
+    .withMessage("Date must be a valid ISO date.")
+    .bail()
+    .toDate(),
   body("description").optional(),
   (req: Request, res: Response, next: NextFunction) => {
     const errors = validationResult(req);
