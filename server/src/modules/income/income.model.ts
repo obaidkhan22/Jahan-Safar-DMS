@@ -37,5 +37,5 @@ const incomeSchema = new mongoose.Schema(
 );
 
 const Income = mongoose.model("income", incomeSchema);
-
+export type IncomeDocument = typeof incomeSchema;
 export default Income;
