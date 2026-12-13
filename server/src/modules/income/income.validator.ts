@@ -30,6 +30,18 @@ export const incomeValidator = [
     .trim()
     .isString()
     .withMessage("Currency must be string value."),
+  body("category")
+    .exists()
+    .withMessage("Category is required.")
+    .bail()
+    .isIn(["visa", "ticket", "exchange", "other"])
+    .withMessage(
+      "Category can only be one of these. 'visa', 'ticket', 'exchange' or 'other'.",
+    )
+    .bail()
+    .trim()
+    .isString()
+    .withMessage("Category must be string value."),
   body("date")
     .exists()
     .withMessage("Date is required.")
