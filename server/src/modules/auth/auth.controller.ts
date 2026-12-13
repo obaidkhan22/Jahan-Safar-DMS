@@ -1,7 +1,11 @@
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import { loginUser, type LoginData } from "./auth.services.js";
 
-export const login = async (req: Request, res: Response) => {
+export const login = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const userData: LoginData = req.body;
     const { token, user } = await loginUser(userData);
@@ -17,8 +21,6 @@ export const login = async (req: Request, res: Response) => {
       data: { user: { ...user, password: undefined } },
     });
   } catch (error) {
-    if (error instanceof Error) {
-      return res.status(500).json({ message: error.message, success: false });
-    }
+    next(error);
   }
 };
