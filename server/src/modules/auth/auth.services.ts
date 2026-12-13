@@ -12,8 +12,8 @@ export const loginUser = async (userData: LoginData) => {
   if (!user) throw new Error("Invalid Credentials.");
   const validPassword = await verifyPassword(userData.password, user.password);
   if (!validPassword) throw new Error("Invalid Credentials.");
-
-  const token = jwt.sign({ userId: user.id }, config.JWT_SECRET, {
+  const payload: { userId: string } = { userId: user.id };
+  const token = jwt.sign(payload, config.JWT_SECRET, {
     expiresIn: userData.rememberMe
       ? 7 * 24 * 60 * 60 * 1000
       : 1 * 24 * 60 * 60 * 1000, //7days for rememberMe / 1day for default
