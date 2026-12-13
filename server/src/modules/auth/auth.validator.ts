@@ -18,7 +18,11 @@ export const loginValidator = [
     .bail()
     .isLength({ min: 8 })
     .withMessage("Password must be minimum of 8 characters."),
-  body("rememberMe").optional(),
+  body("rememberMe")
+    .exists()
+    .withMessage("RememberMe is required.")
+    .isBoolean()
+    .withMessage("RememberMe must be a boolean value."),
   (req: Request, res: Response, next: NextFunction) => {
     const errors = validationResult(req);
     if (!errors.isEmpty())
