@@ -36,6 +36,6 @@ const expenseSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-const Expense = mongoose.model("income", expenseSchema);
+const Expense = mongoose.model("expense", expenseSchema);
 export type IncomeDocument = typeof expenseSchema;
 export default Expense;

@@ -1,6 +1,7 @@
 import express from "express";
 import authRoutes from "../modules/auth/auth.routes.js";
 import incomeRoutes from "../modules/income/income.routes.js";
+import expenseRoutes from "../modules/expense/expense.routes.js";
 import notFoundMiddleware from "../middlewares/not-found.middleware.js";
 import errorMiddleware from "../middlewares/error.middleware.js";
 import cookieParser from "cookie-parser";
@@ -9,6 +10,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use("/api/auth", authRoutes);
 app.use("/api/income", incomeRoutes);
+app.use("/api/expenses", expenseRoutes);
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 export default app;
