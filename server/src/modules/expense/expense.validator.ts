@@ -3,63 +3,63 @@ import { body, validationResult } from "express-validator";
 
 export const expenseValidator = [
   body("source")
-    .exists()
+    .exists({ values: "falsy" })
     .withMessage("Source is required.")
     .bail()
     .isString()
-    .withMessage("Source must be string value.")
+    .withMessage("Source must be a string.")
     .bail()
     .trim()
-    .isLength({ min: 12 })
-    .withMessage("Source must be minimum of 12 characters.")
-    .bail(),
+    .isLength({ min: 3, max: 120 })
+    .withMessage("Source must be between 3 and 120 characters."),
   body("amount")
-    .exists()
+    .exists({ values: "null" })
     .withMessage("Amount is required.")
     .bail()
-    .isLength({ min: 0 })
-    .withMessage("Amount cannot be negative.")
-    .bail(),
+    .isFloat({ gt: 0 })
+    .withMessage("Amount must be greater than 0.")
+    .toFloat(),
   body("currency")
-    .exists()
+    .exists({ values: "falsy" })
     .withMessage("Currency is required.")
     .bail()
-    .isIn(["AFN", "USD"])
-    .withMessage("Currency can only be 'AFG' or 'USD'.")
+    .isString()
+    .withMessage("Currency must be a string.")
     .bail()
     .trim()
-    .isString()
-    .withMessage("Currency must be string value."),
+    .isIn(["AFN", "USD"])
+    .withMessage("Currency can only be 'AFN' or 'USD'."),
   body("category")
-    .exists()
+    .exists({ values: "falsy" })
     .withMessage("Category is required.")
     .bail()
-    .isIn(["visa", "ticket", "exchange", "other"])
-    .withMessage(
-      "Category can only be one of these. 'visa', 'ticket', 'exchange' or 'other'.",
-    )
+    .isString()
+    .withMessage("Category must be a string.")
     .bail()
     .trim()
-    .isString()
-    .withMessage("Category must be string value."),
+    .isIn(["visa", "ticket", "exchange", "other"])
+    .withMessage("Category must be one of: visa, ticket, exchange, other."),
   body("date")
-    .exists()
+    .exists({ values: "falsy" })
     .withMessage("Date is required.")
     .bail()
     .isISO8601({ strict: true })
-    .withMessage("Date must be a valid ISO date.")
-    .bail()
+    .withMessage("Date must be a valid ISO 8601 date.")
     .toDate(),
-  body("description").optional(),
+  body("description")
+    .optional({ values: "null" })
+    .isString()
+    .withMessage("Description must be a string.")
+    .trim(),
   (req: Request, res: Response, next: NextFunction) => {
     const errors = validationResult(req);
-    if (!errors.isEmpty())
+    if (!errors.isEmpty()) {
       return res.status(400).json({
-        message: "Invalid income data.",
+        message: "Invalid expense data.",
         success: false,
         errors: errors.array(),
       });
-
+    }
     next();
   },
 ];
