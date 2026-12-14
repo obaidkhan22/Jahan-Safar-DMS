@@ -63,3 +63,61 @@ export const expenseValidator = [
     next();
   },
 ];
+
+export const updateExpenseValidator = [
+  body("source")
+    .optional()
+    .bail()
+    .isString()
+    .withMessage("Source must be a string.")
+    .bail()
+    .trim()
+    .isLength({ min: 3, max: 120 })
+    .withMessage("Source must be between 3 and 120 characters."),
+  body("amount")
+    .optional()
+    .bail()
+    .isFloat({ gt: 0 })
+    .withMessage("Amount must be greater than 0.")
+    .toFloat(),
+  body("currency")
+    .optional()
+    .bail()
+    .isString()
+    .withMessage("Currency must be a string.")
+    .bail()
+    .trim()
+    .isIn(["AFN", "USD"])
+    .withMessage("Currency can only be 'AFN' or 'USD'."),
+  body("category")
+    .optional()
+    .bail()
+    .isString()
+    .withMessage("Category must be a string.")
+    .bail()
+    .trim()
+    .isIn(["visa", "ticket", "exchange", "other"])
+    .withMessage("Category must be one of: visa, ticket, exchange, other."),
+  body("date")
+    .optional()
+    .bail()
+    .isISO8601({ strict: true })
+    .withMessage("Date must be a valid ISO 8601 date.")
+    .toDate(),
+  body("description")
+    .optional({ values: "null" })
+    .isString()
+    .withMessage("Description must be a string.")
+    .trim(),
+  (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        message: "Invalid expense data.",
+        success: false,
+        errors: errors.array(),
+      });
+    }
+    next();
+  },
+];
