@@ -1,5 +1,10 @@
 import type { NextFunction, Request, Response } from "express";
-import { createIncome, deleteIncome, getIncomes } from "./income.services.js";
+import {
+  createIncome,
+  deleteIncome,
+  getIncomes,
+  updateIncome,
+} from "./income.services.js";
 import { isValidObjectId } from "mongoose";
 
 export const addIncomeController = async (
@@ -50,12 +55,34 @@ export const getIncomesController = async (
 ) => {
   try {
     const incomes = await getIncomes(req.query);
+    return res.status(200).json({
+      message: "Incomes fetched successfully.",
+      success: true,
+      data: { incomes },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateIncomeController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  const { id } = req.params;
+  if (!id)
+    return res
+      .status(400)
+      .json({ message: "Income not found", success: false });
+  try {
+    const updatedIncome = await updateIncome(id.toString(), req.body);
     return res
       .status(200)
       .json({
-        message: "Incomes fetched successfully.",
+        message: "Income updated sucessfully.",
         success: true,
-        data: { incomes },
+        data: { updatedIncome },
       });
   } catch (error) {
     next(error);
