@@ -101,13 +101,69 @@ export const getIncomesValidator = [
   (req: Request, res: Response, next: NextFunction) => {
     const errors = validationResult(req);
     if (!errors.isEmpty())
-      return res
-        .status(400)
-        .json({
-          message: "Invalid query data.",
-          success: false,
-          errors: errors.array(),
-        });
+      return res.status(400).json({
+        message: "Invalid query data.",
+        success: false,
+        errors: errors.array(),
+      });
+
+    next();
+  },
+];
+
+export const updateIncomeValidator = [
+  body("source")
+    .optional()
+    .bail()
+    .isString()
+    .withMessage("Source must be string value.")
+    .bail()
+    .trim()
+    .isLength({ min: 12 })
+    .withMessage("Source must be minimum of 12 characters.")
+    .bail(),
+  body("amount")
+    .optional()
+    .bail()
+    .isLength({ min: 0 })
+    .withMessage("Amount cannot be negative.")
+    .bail(),
+  body("currency")
+    .optional()
+    .bail()
+    .isIn(["AFN", "USD"])
+    .withMessage("Currency can only be 'AFG' or 'USD'.")
+    .bail()
+    .trim()
+    .isString()
+    .withMessage("Currency must be string value."),
+  body("category")
+    .optional()
+    .bail()
+    .isIn(["visa", "ticket", "exchange", "other"])
+    .withMessage(
+      "Category can only be one of these. 'visa', 'ticket', 'exchange' or 'other'.",
+    )
+    .bail()
+    .trim()
+    .isString()
+    .withMessage("Category must be string value."),
+  body("date")
+    .optional()
+    .bail()
+    .isISO8601({ strict: true })
+    .withMessage("Date must be a valid ISO date.")
+    .bail()
+    .toDate(),
+  body("description").optional(),
+  (req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty())
+      return res.status(400).json({
+        message: "Invalid income data.",
+        success: false,
+        errors: errors.array(),
+      });
 
     next();
   },
