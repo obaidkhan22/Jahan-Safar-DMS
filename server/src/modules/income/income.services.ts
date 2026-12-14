@@ -1,5 +1,5 @@
 import Income from "./income.model.js";
-import mongoose from "mongoose";
+import mongoose, { isValidObjectId } from "mongoose";
 import type { IncomeDocument } from "./income.model.js";
 interface Income {
   source: string;
@@ -19,6 +19,15 @@ interface GetIncomesData {
   sortBy?: "createdAt" | "date" | "amount";
   order?: "asc" | "desc";
 }
+interface UpdateIncome {
+  source?: string;
+  amount?: number;
+  currency?: "AFN" | "USD";
+  date?: Date;
+  category?: "visa" | "ticket" | "exchange" | "other";
+  description?: string;
+}
+
 export const createIncome = async (incomeData: Income) => {
   const { amount, category, currency, date, description, source } = incomeData;
   try {
@@ -98,4 +107,23 @@ export const getIncomes = async ({
       hasPrevPage: page > 1,
     },
   };
+};
+
+export const updateIncome = async (
+  incomeId: string,
+  incomeData: UpdateIncome,
+) => {
+  if (!isValidObjectId(incomeId)) throw new Error("Invalid ID.");
+  const income = await Income.findById(incomeId);
+  if (!income) throw new Error("Income not found.");
+
+  income.source = incomeData.source ?? income.source;
+  income.category = incomeData.category ?? income.category;
+  income.amount = incomeData.amount ?? income.amount;
+  income.currency = incomeData.currency ?? income.currency;
+  income.date = incomeData.date ?? income.date;
+  income.description = incomeData.description ?? income.description;
+
+  const updatedIncome = await income.save();
+  return updatedIncome;
 };
