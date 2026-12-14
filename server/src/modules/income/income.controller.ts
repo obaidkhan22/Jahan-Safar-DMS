@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import deleteIncome, { createIncome } from "./income.services.js";
+import { createIncome, deleteIncome, getIncomes } from "./income.services.js";
 import { isValidObjectId } from "mongoose";
 
 export const addIncomeController = async (
@@ -20,7 +20,7 @@ export const addIncomeController = async (
   }
 };
 
-export const deletedIncomeController = async (
+export const deleteIncomeController = async (
   req: Request,
   res: Response,
   next: NextFunction,
@@ -38,6 +38,25 @@ export const deletedIncomeController = async (
       success: true,
       data: { income },
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getIncomesController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const incomes = await getIncomes(req.query);
+    return res
+      .status(200)
+      .json({
+        message: "Incomes fetched successfully.",
+        success: true,
+        data: { incomes },
+      });
   } catch (error) {
     next(error);
   }
