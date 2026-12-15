@@ -1,9 +1,13 @@
 import { Router } from "express";
-import { expenseValidator } from "./expense.validator.js";
+import {
+  expenseValidator,
+  updateExpenseValidator,
+} from "./expense.validator.js";
 import { protect } from "../../middlewares/auth.middleware.js";
 import {
   createExpenseController,
   deleteExpenseController,
+  updateExpenseController,
 } from "./expense.controller.js";
 
 const router = Router();
@@ -24,4 +28,13 @@ router.post("/create", expenseValidator, protect, createExpenseController);
  */
 
 router.delete("/:id", protect, deleteExpenseController);
+
+/**
+ * @method patch
+ * @access protect
+ * @description update a single expense entry in the database
+ * @url /api/expenses/:id
+ */
+
+router.patch("/:id", updateExpenseValidator, protect, updateExpenseController);
 export default router;

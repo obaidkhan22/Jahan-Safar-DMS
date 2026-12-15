@@ -1,5 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
-import { createExpense, deleteExpense } from "./expense.services.js";
+import {
+  createExpense,
+  deleteExpense,
+  updateExpense,
+} from "./expense.services.js";
 
 export const createExpenseController = async (
   req: Request,
@@ -30,12 +34,34 @@ export const deleteExpenseController = async (
       .json({ message: "Expense Id is required.", success: false });
   try {
     const expense = await deleteExpense(id.toString());
+    return res.status(200).json({
+      message: "Expense deleted successfully.",
+      success: true,
+      data: { expense },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateExpenseController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { id } = req.params;
+    if (!id)
+      return res
+        .status(400)
+        .json({ message: "Expense ID is required.", success: false });
+    const updatedExpense = await updateExpense(id?.toString(), req.body);
     return res
       .status(200)
       .json({
-        message: "Expense deleted successfully.",
+        message: "Expense updated successfully.",
         success: true,
-        data: { expense },
+        data: { updatedExpense },
       });
   } catch (error) {
     next(error);
