@@ -1,12 +1,14 @@
 import { Router } from "express";
 import {
   expenseValidator,
+  getExpensesValidator,
   updateExpenseValidator,
 } from "./expense.validator.js";
 import { protect } from "../../middlewares/auth.middleware.js";
 import {
   createExpenseController,
   deleteExpenseController,
+  getExpensesController,
   updateExpenseController,
 } from "./expense.controller.js";
 
@@ -37,4 +39,5 @@ router.delete("/:id", protect, deleteExpenseController);
  */
 
 router.patch("/:id", updateExpenseValidator, protect, updateExpenseController);
+router.get("/", getExpensesValidator, protect, getExpensesController);
 export default router;

@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 import {
   createExpense,
   deleteExpense,
+  getExpenses,
   updateExpense,
 } from "./expense.services.js";
 
@@ -56,12 +57,29 @@ export const updateExpenseController = async (
         .status(400)
         .json({ message: "Expense ID is required.", success: false });
     const updatedExpense = await updateExpense(id?.toString(), req.body);
+    return res.status(200).json({
+      message: "Expense updated successfully.",
+      success: true,
+      data: { updatedExpense },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getExpensesController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const expenses = await getExpenses(req.query);
     return res
       .status(200)
       .json({
-        message: "Expense updated successfully.",
+        message: "Expenses fetched successfully.",
         success: true,
-        data: { updatedExpense },
+        data: { expenses },
       });
   } catch (error) {
     next(error);
