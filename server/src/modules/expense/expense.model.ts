@@ -37,5 +37,5 @@ const expenseSchema = new mongoose.Schema(
 );
 
 const Expense = mongoose.model("expense", expenseSchema);
-export type IncomeDocument = typeof expenseSchema;
+export type ExpenseDocument = typeof expenseSchema;
 export default Expense;
